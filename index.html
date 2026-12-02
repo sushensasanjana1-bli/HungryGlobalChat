@@ -2409,10 +2409,92 @@ footer{
 @media(max-width:639px){.hg-user-btn.hg-login-btn{display:none!important}}
 @media(max-width:480px){.hg-chat-panel{right:8px;bottom:70px;width:calc(100vw - 16px)}.hg-chat-fab{right:10px}}
 </style>
+<style id="hg-layout-fix">
+/* ---- Header: logo always horizontal, one tidy row ---- */
+header.sticky > .wrap{flex-wrap:nowrap;gap:8px;padding-top:10px;padding-bottom:10px}
+header.sticky > .wrap > button:first-child{flex:0 1 auto;min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;min-height:0;gap:8px}
+header.sticky > .wrap > button:first-child > span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+header.sticky > .wrap > button:first-child .serif{white-space:nowrap;overflow-wrap:normal!important;word-break:normal;line-height:1.05}
+header.sticky > .wrap > button:first-child .serif + span{display:block;margin-top:4px;white-space:nowrap;line-height:1.1}
+header.sticky > .wrap > div:last-child{flex:none;flex-wrap:nowrap;gap:6px}
+header.sticky > .wrap > div:last-child > button.rounded-full{min-width:40px;min-height:40px;padding:0;display:inline-grid;place-items:center;flex:none}
+header.sticky > .wrap > .desktop-nav{flex:1 1 auto;justify-content:center;flex-wrap:nowrap;gap:18px;min-width:0}
+.desktop-nav button{min-height:0;white-space:nowrap}
+
+@media(max-width:899px){
+  header.sticky > .wrap{padding-top:8px;padding-bottom:8px}
+}
+@media(max-width:639px){
+  header.sticky > .wrap{gap:6px}
+  header.sticky > .wrap > button:first-child{gap:6px}
+  header.sticky > .wrap > button:first-child .serif{font-size:clamp(13px,4vw,18px)}
+  header.sticky > .wrap > button:first-child .serif + span{font-size:8px;letter-spacing:.14em}
+  .site-logo{width:28px;max-width:28px}
+  header.sticky > .wrap > div:last-child{gap:4px}
+  header.sticky > .wrap > div:last-child > button.rounded-full{min-width:36px;min-height:36px;width:36px;height:36px}
+  header.sticky > .wrap .hg-post-btn{min-height:36px!important;height:36px;padding:0 10px!important;font-size:13px!important}
+}
+@media(max-width:420px){
+  /* keep "+ Post" as a compact "+" so the full logo fits on one line */
+  header.sticky > .wrap .hg-post-btn{width:36px;padding:0!important;font-size:18px!important;line-height:1;display:inline-grid;place-items:center}
+  header.sticky > .wrap .hg-post-btn .hg-post-long{display:none}
+  header.sticky > .wrap .hg-post-btn{font-size:0!important}
+  header.sticky > .wrap .hg-post-btn::before{content:"+";font-size:20px;font-weight:700;line-height:1}
+}
+@media(max-width:350px){
+  .site-logo{display:none}
+  header.sticky > .wrap{padding-left:10px;padding-right:10px}
+  header.sticky > .wrap > div:last-child > button.rounded-full,.hg-post-btn{min-width:32px!important;width:32px!important;min-height:32px!important;height:32px!important}
+}
+
+/* ---- Tablet / small laptop: use the menu button until the full nav fits ---- */
+header.sticky > .wrap > button:first-child{flex:none}
+@media(min-width:900px) and (max-width:1139px){
+  .desktop-nav{display:none!important}
+  .mobile-menu-btn{display:inline-grid!important}
+  .mobile-menu{display:block!important}
+  header.sticky > .wrap{justify-content:space-between}
+}
+@media(max-width:1239px){header.sticky > .wrap > button:first-child > span.hidden{display:none!important}}
+
+@media(max-width:639px){
+  header.sticky > .wrap > button:first-child{flex:0 1 auto}
+  header.sticky > .wrap > button:first-child .serif{font-size:clamp(12px,3.7vw,18px)}
+}
+
+/* ---- Remove dead space above footer / below header ---- */
+main{padding-bottom:32px!important}
+@media(min-width:640px){main{padding-bottom:48px!important}}
+main > section.wrap:last-child{padding-bottom:0}
+
+/* ---- General mobile safety ---- */
+img,svg,video{max-width:100%}
+@media(max-width:639px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .btn-dark,.btn-primary{white-space:normal}
+}
+</style>
 </head>
 <body>
   <div id="root"></div>
   <div style="max-width:1280px;margin:0 auto;padding:16px">
+    <div id="hg-banner-468" style="width:100%;max-width:468px;margin:0 auto 12px;overflow:hidden;display:flex;justify-content:center">
+      <div id="hg-banner-inner" style="width:468px;height:60px;flex:none;transform-origin:top center">
+        <script>
+          atOptions = {
+            'key' : 'a9de2161c04fb7d8230b9baa0ad6f9fb',
+            'format' : 'iframe',
+            'height' : 60,
+            'width' : 468,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/a9de2161c04fb7d8230b9baa0ad6f9fb"></script>
+      </div>
+    </div>
+    <script>
+      (function(){function fit(){var w=document.getElementById("hg-banner-468"),i=document.getElementById("hg-banner-inner");if(!w||!i)return;var k=Math.min(1,w.clientWidth/468);i.style.transform=k<1?"scale("+k+")":"";w.style.height=Math.round(60*k)+"px"}fit();window.addEventListener("resize",fit);window.addEventListener("load",fit)})();
+    </script>
     <div id="container-ec6eaf39ce859cc923a5ca8d9948c3fb"></div>
     <p style="text-align:center;margin:12px 0 0;font:13px/1.4 system-ui,sans-serif;color:#6B6B66">Sponsored: <a href="https://araplhn.org/4/de226f2c19056f5a69cee7624b4d5255" target="_blank" rel="sponsored noopener noreferrer" style="color:#A8532F;font-weight:700">See today's special offer</a></p>
   </div>
